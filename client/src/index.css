@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0a0a0f;
+}
+
+body {
+  @apply bg-ink-900 text-ink-100 font-sans antialiased overflow-x-hidden;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: white;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6, #ec4899);
+  border-radius: 4px;
+}
+
+@layer components {
+  /* Magnetic primary CTA */
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white overflow-hidden transition-transform;
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: linear-gradient(135deg, #ec4899 0%, #06b6d4 100%);
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary > * { @apply relative z-10; }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 font-medium text-white backdrop-blur-xl transition hover:border-white/30 hover:bg-white/10;
+  }
+
+  .section { @apply mx-auto max-w-7xl px-6 py-24 md:py-32 relative; }
+
+  .heading {
+    @apply text-4xl font-bold tracking-tight text-white md:text-6xl;
+    background: linear-gradient(180deg, #ffffff 0%, #a3a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subheading {
+    @apply mt-4 max-w-2xl text-base text-ink-300 md:text-lg leading-relaxed;
+  }
+
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-2xl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 20px 60px -20px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-card {
+    @apply glass p-6 transition-all duration-500 hover:-translate-y-1 hover:border-white/20;
+  }
+
+  .chip {
+    @apply rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-ink-200 backdrop-blur;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-violet via-brand-pink to-brand-cyan bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient 8s ease infinite;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-ink-200 backdrop-blur;
+  }
+
+  /* Shimmering border for hero card */
+  .shimmer-border {
+    position: relative;
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  }
+  .shimmer-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.5), rgba(236,72,153,0.5), rgba(6,182,212,0.5));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .noise-overlay {
+    @apply pointer-events-none absolute inset-0 opacity-[0.03] mix-blend-overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+            mask-image: linear-gradient(90deg, #000 80%, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+}
