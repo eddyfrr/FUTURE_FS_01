@@ -9,7 +9,7 @@
     "dev": "nodemon src/index.js"
   },
   "keywords": ["portfolio", "express", "nodemailer", "future-interns"],
-  "author": "Edmund Wegasira",
+  "author": "Edmund Rwegasira",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.6",
