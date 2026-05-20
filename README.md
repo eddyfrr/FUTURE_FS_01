@@ -108,4 +108,4 @@ Returns `200 { ok: true }` on success or `400 { error: "..." }` on validation fa
 
 ## Author
 
-**Edmund Wegasira**  Full Stack Web Development Intern @ Future Interns
+**Edmund Rwegasira**  Full Stack Web Development Intern @ Future Interns

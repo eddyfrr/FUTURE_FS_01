@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Edmund Wegasira',
+  name: 'Edmund Rwegasira',
   title: 'Full Stack Web Developer',
   tagline:
     'I build fast, accessible web apps with React, Node.js and modern tooling.',
